@@ -426,6 +426,20 @@ li.placeholder::after { top: 50%; transform: translateY(-50%); right: 0; }
   width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
   background: var(--bg-elev); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--text-2);
 }
+.org-block .org { padding-right: 0; }
+.org-block .org-logo { width: 48px; height: 48px; font-size: 10.5px; letter-spacing: .04em; }
+.org-roles {
+  list-style: none; margin: 16px 0 0 23px; padding: 0 0 0 36px;
+  border-left: 1px dashed var(--border-strong);
+}
+.org-roles li { position: relative; display: flex; gap: 16px; align-items: baseline; padding: 7px 0; font-size: 14px; color: var(--text-2); }
+.org-roles li::before {
+  content: ""; position: absolute; left: -40px; top: 50%; width: 7px; height: 7px; border-radius: 50%;
+  transform: translateY(-50%); background: var(--bg); border: 1px solid var(--text-3);
+}
+.org-roles li:first-child { color: var(--text); }
+.org-roles li:first-child::before { background: var(--text); border-color: var(--text); }
+.org-roles .when { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); min-width: 36px; }
 
 /* ---------- GitHub contributions ---------- */
 .contrib { overflow-x: auto; padding-bottom: 4px; }
