@@ -19,7 +19,9 @@ assets/           photo.jpg, favicon.svg, projects/*.jpg
 - **Projects** — duplicate an `<article class="project">` block.
 - **Experience, skills, certs, orgs** — each is a plain list in its section.
 - Anything still marked with `class="placeholder"` shows a yellow *placeholder* badge; remove the class once real content is in.
-- Add your headshot as `assets/photo.jpg` (square, ≥400px). If it's missing the site shows initials instead.
+- **Hero photo (follows the cursor):** take 9 photos — `center, up, up-right, right, down-right, down, down-left, left, up-left`, named by where your eyes point *in the photo* — put them in one folder and run
+  `python3 tools/make_gaze.py <folder> [--zoom 1.3] [--up 0.05]`.
+  It writes `assets/gaze/*.webp` plus a contact sheet at `tools/src/gaze-contact-sheet.jpg` to check alignment. Until `center.webp` exists the site shows initials.
 
 ## Running locally
 

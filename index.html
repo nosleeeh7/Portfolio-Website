@@ -117,8 +117,9 @@
     <!-- HERO -->
     <section class="hero reveal">
       <div class="hero-grid">
-        <div class="hero-photo">
-          <img src="assets/photo.jpg" alt="Janos Lei Arana" onerror="this.parentElement.classList.add('no-photo')" />
+        <div class="hero-photo" id="gaze" data-gaze-dir="assets/gaze/">
+          <img class="gaze-img" src="assets/gaze/center.webp" alt="Janos Lei Arana" draggable="false"
+               onerror="this.parentElement.classList.add('no-photo')" />
           <div class="photo-fallback" aria-hidden="true">JA</div>
         </div>
         <div class="hero-copy">

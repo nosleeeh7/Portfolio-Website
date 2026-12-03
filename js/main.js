@@ -194,6 +194,56 @@
     else if (e.key === 'Escape') { $$('.overlay').forEach(closeOverlay); closeMobile(); }
   });
 
+  /* ---------- Gaze: hero photo looks toward the cursor ----------
+     Expects 9 images in data-gaze-dir: center + 8 directions.
+     Missing directions fall back to center; missing center → initials tile. */
+  (function gaze() {
+    const box = $('#gaze');
+    if (!box) return;
+    const img = $('.gaze-img', box);
+    const dir = box.dataset.gazeDir || 'assets/gaze/';
+    // sector order, starting at "right" and going clockwise (screen y grows downward)
+    const SECTORS = ['right', 'down-right', 'down', 'down-left', 'left', 'up-left', 'up', 'up-right'];
+    const ready = new Set();
+    let current = 'center';
+
+    ['center', ...SECTORS].forEach(name => {
+      const pre = new Image();
+      pre.onload = () => ready.add(name);
+      pre.src = `${dir}${name}.webp`;
+    });
+
+    function show(name) {
+      if (!ready.has(name)) name = 'center';
+      if (name === current || !ready.has(name)) return;
+      current = name;
+      img.src = `${dir}${name}.webp`;
+    }
+
+    let raf = 0, px = 0, py = 0;
+    function update() {
+      raf = 0;
+      if (box.classList.contains('no-photo')) return;
+      const r = box.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height * 0.42; // eyes sit a bit above the middle
+      const dx = px - cx, dy = py - cy;
+      // dead zone: cursor on/near the face → look straight at the viewer
+      if (Math.hypot(dx, dy) < r.width * 0.35) return show('center');
+      const angle = Math.atan2(dy, dx);                    // -π..π, 0 = right
+      const idx = Math.round(angle / (Math.PI / 4));       // -4..4
+      show(SECTORS[(idx + 8) % 8]);
+    }
+    function onMove(e) {
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(update);
+    }
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onMove, { passive: true });
+    document.addEventListener('mouseleave', () => show('center'));
+    window.addEventListener('blur', () => show('center'));
+  })();
+
   /* ---------- GitHub contributions ---------- */
   const USER = 'nosleeeh7';
   const grid = $('#contrib-grid');
