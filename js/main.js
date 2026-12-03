@@ -244,6 +244,21 @@
     window.addEventListener('blur', () => show('center'));
   })();
 
+  /* ---------- Project demo clips: hover to play (tap on touch screens) ---------- */
+  $$('.project-media.has-video').forEach(m => {
+    const v = $('video', m);
+    const play = () => { m.classList.add('playing'); v.play().catch(() => m.classList.remove('playing')); };
+    const stop = () => { m.classList.remove('playing'); v.pause(); };
+    m.addEventListener('mouseenter', play);
+    m.addEventListener('mouseleave', stop);
+    m.addEventListener('focus', play);
+    m.addEventListener('blur', stop);
+    m.addEventListener('click', e => {
+      if (e.pointerType === 'mouse') return; // mouse already handled by hover
+      m.classList.contains('playing') ? stop() : play();
+    });
+  });
+
   /* ---------- GitHub contributions ---------- */
   const USER = 'nosleeeh7';
   const grid = $('#contrib-grid');
